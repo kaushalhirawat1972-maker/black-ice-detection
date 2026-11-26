@@ -1,4 +1,9 @@
-# Python
+# ============================================================
+#  Black Ice Detection System — .gitignore
+#  Generated: 2026-11-26
+# ============================================================
+
+# ─── Python ──────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *$py.class
@@ -10,10 +15,6 @@ dist/
 downloads/
 eggs/
 .eggs/
-# Python build/lib
-/lib/
-/lib64/
-!black-ice-frontend/frontend/lib/
 parts/
 sdist/
 var/
@@ -21,64 +22,120 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+MANIFEST
 
-# Virtual Environments
+# ─── Virtual Environments ────────────────────────────────────
 venv/
 env/
 ENV/
-.venv
+.venv/
 yolo-env/
+.conda/
 
-# IDEs
+# ─── IDEs & Editors ──────────────────────────────────────────
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
 .DS_Store
+Thumbs.db
 
-# Jupyter Notebooks
-.ipynb_checkpoints
-*.ipynb_checkpoints
+# ─── Jupyter ─────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
 
-# Data - too large for GitHub
-data/
-!data/.gitkeep
-
-# Models - excluded (files are 100MB+, too large for GitHub)
-models/checkpoints/
-models/exported/
+# ─── Model Weights (too large for GitHub free — use Releases or LFS) ──
 *.pt
 *.pth
 *.onnx
-!backend/best.onnx
 *.engine
 *.weights
+*.pkl
+*.bin
 runs/
+yolov8s.pt
+yolov8n.pt
+yolov8m.pt
+yolov8l.pt
+yolov8x.pt
 
-# Logs
-logs/*.db
-logs/*.log
+# Allow ONLY the backend ONNX (renamed, deployed to Render)
+!backend/best.onnx
+
+# ─── Model Checkpoints & Training Artifacts ──────────────────
+models/checkpoints/black_ice/weights/
+models/checkpoints/exported/
+models/exported/
+
+# Keep checkpoint PNGs/CSVs (small, useful for GitHub display)
+# Uncomment below to also exclude them:
+# models/checkpoints/black_ice/*.png
+# models/checkpoints/black_ice/*.jpg
+# models/checkpoints/black_ice/*.csv
+
+# ─── Large Training / Test Videos ────────────────────────────
+*.mov
+*.mp4
+*.avi
+*.mkv
+tests/videos/
+
+# ─── Raw Dataset (never commit raw data) ─────────────────────
+data/
+!data/.gitkeep
+main data/
+datasets/
+
+# ─── Predictions & Inference Output ──────────────────────────
+predictions/
+runs/detect/
+
+# ─── Logs & Databases ────────────────────────────────────────
+logs/
 *.log
+*.db
+*.sqlite
 
-# Environment files (contain secrets/local URLs)
+# ─── Environment / Secrets ───────────────────────────────────
 .env
 .env.local
+.env.production
+.env.*.local
+*.pem
+*.key
 
-# Testing
+# ─── Testing Cache ───────────────────────────────────────────
 .pytest_cache/
 .coverage
 htmlcov/
+*.coverage
 
-# Streamlit
+# ─── Streamlit ───────────────────────────────────────────────
 .streamlit/
 
-# Temporary files
+# ─── Temporary / Scratch ─────────────────────────────────────
 *.tmp
 temp/
 scratch/
 tmp/
+solution.py
 
-# Frontend build output and dependencies
+# ─── PDFs & Reports (generated artifacts, not source) ────────
+*_Report.pdf
+*_report.pdf
+
+# ─── Frontend — Dependencies & Build Output ──────────────────
 black-ice-frontend/frontend/node_modules/
 black-ice-frontend/frontend/.next/
+black-ice-frontend/frontend/tsconfig.tsbuildinfo
+black-ice-frontend/frontend/out/
+
+# Keep lib/ (it's source code, not a build artifact)
+!black-ice-frontend/frontend/lib/
+
+# ─── Scripts (generated/scratch) ─────────────────────────────
+scripts/
+
+# ─── YOLO run cache ──────────────────────────────────────────
+runs/

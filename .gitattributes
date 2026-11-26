@@ -1,0 +1,27 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Keep Python, shell, and config files with LF endings (for Raspberry Pi / Linux)
+*.py text eol=lf
+*.sh text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+
+# TypeScript / Frontend files
+*.ts text eol=lf
+*.tsx text eol=lf
+*.css text eol=lf
+
+# Binary files
+*.pt binary
+*.pth binary
+*.onnx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.mov binary
+*.mp4 binary
+*.avi binary
