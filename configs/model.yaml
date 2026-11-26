@@ -52,7 +52,7 @@ inference:
   conf_threshold: 0.5
   iou_threshold: 0.45
   max_det: 100
-  device: cuda  # cuda, cpu, or mps (Apple Silicon)
+  device: cuda:0  # cuda:0 = RTX 3050 (GPU 1), cuda:0 = GPU 0, cpu, or mps (Apple Silicon)
 
 # Export parameters
 export:
